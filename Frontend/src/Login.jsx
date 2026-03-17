@@ -70,7 +70,7 @@ const Login = () => {
         <div className="text-center space-y-6">
           <div className="space-y-4">
             <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-orange-600 via-red-600 to-green-700 bg-clip-text text-transparent tracking-tight leading-tight py-2">
-              रोजगार सेतु
+              Campus Connect
         </h1>
             <div className="w-24 h-1 bg-gradient-to-r from-orange-500 via-red-500 to-green-600 mx-auto rounded-full"></div>
           </div>
@@ -137,7 +137,7 @@ const Login = () => {
             Don't have an account? Contact your administrator
           </p>
           <p className="text-gray-500 text-xs">
-            &copy; {new Date().getFullYear()} रोजगार सेतु. All rights reserved.
+            &copy; {new Date().getFullYear()} Campus Connect. All rights reserved.
           </p>
         </div>
       </div>

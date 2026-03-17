@@ -280,7 +280,7 @@ const Index_Website: React.FC = () => {
                   <GraduationCap className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-blue-600 bg-clip-text text-transparent">
-                ROJGAR SETU
+                CAMPUS CONNECT
                 </span>
               </div>
             </div>
@@ -322,7 +322,7 @@ const Index_Website: React.FC = () => {
           >
             <div className="flex items-center group">
               <div className="flex items-center space-x-3">
-                <img src="/images/favicon.png" alt="Rojgar Setu Logo" className="w-12 h-12 rounded-full border-2 border-blue-200 shadow-md bg-white p-1 mr-2" />
+                <img src="/images/flower_logo.PNG" alt="Campus Connect Logo" className="w-12 h-12 rounded-full border-2 border-blue-200 shadow-md bg-white p-1 mr-2" />
                 <span className="flex flex-col items-start">
                   <span
                     style={{
@@ -335,7 +335,7 @@ const Index_Website: React.FC = () => {
                       lineHeight: 1.1,
                     }}
                   >
-                    Rojgar Setu
+                    Campus Connect
                   </span>
                   <span
                     style={{
@@ -349,7 +349,7 @@ const Index_Website: React.FC = () => {
                       marginTop: '-0.1rem',
                     }}
                   >
-                    रोज़गार सेतु
+                    Campus Connect
                   </span>
                 </span>
               </div>
@@ -459,7 +459,7 @@ const Index_Website: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div className="animate-fade-in">
                     <div className="flex flex-col items-center mb-4">
-                      <img src="/images/favicon.png" alt="Rojgar Setu Logo" className="w-20 h-20 rounded-full border-2 border-blue-200 shadow-md bg-white mb-2" />
+                      <img src="/images/flower_logo.PNG" alt="Campus Connect Logo" className="w-20 h-20 rounded-full border-2 border-blue-200 shadow-md bg-white mb-2" />
                     </div>
                     <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-6">
                       <Zap className="w-4 h-4 text-blue-600" />
@@ -476,7 +476,7 @@ const Index_Website: React.FC = () => {
                           lineHeight: 1.1,
                         }}
                       >
-                        आत्मनिर्भर भारत का सेतु -
+                        The Bridge to a Self-Reliant India -
                       </span>
                       <span
                         className="block"
@@ -488,7 +488,7 @@ const Index_Website: React.FC = () => {
                           lineHeight: 1.1,
                         }}
                       >
-                        रोज़गार सेतु
+                        Campus Connect
                       </span>
                     </h1>
                     <p className="text-xl text-gray-600 mb-8 leading-relaxed">
@@ -538,16 +538,16 @@ const Index_Website: React.FC = () => {
                     <Carousel opts={{ loop: true }} plugins={[Autoplay({ delay: 3000 })]} className="relative">
                       <CarouselContent>
                         <CarouselItem>
-                          <img src="/images/Rojgar-setu-1.jpg" alt="Rojgar Setu 1" className="rounded-2xl shadow-2xl w-full object-cover" />
+                          <img src="/images/Rojgar-setu-1.jpg" alt="Campus Connect 1" className="rounded-2xl shadow-2xl w-full object-cover" />
                         </CarouselItem>
                         <CarouselItem>
-                          <img src="/images/Rojgar-setu-2.jpg" alt="Rojgar Setu 2" className="rounded-2xl shadow-2xl w-full object-cover" />
+                          <img src="/images/Rojgar-setu-2.jpg" alt="Campus Connect 2" className="rounded-2xl shadow-2xl w-full object-cover" />
                         </CarouselItem>
                         <CarouselItem>
-                          <img src="/images/Rojgar-setu-3.jpg" alt="Rojgar Setu 3" className="rounded-2xl shadow-2xl w-full object-cover" />
+                          <img src="/images/Rojgar-setu-3.jpg" alt="Campus Connect 3" className="rounded-2xl shadow-2xl w-full object-cover" />
                         </CarouselItem>
                         <CarouselItem>
-                          <img src="/images/Rojgar-setu-4.jpg" alt="Rojgar Setu 4" className="rounded-2xl shadow-2xl w-full object-cover" />
+                          <img src="/images/Rojgar-setu-4.jpg" alt="Campus Connect 4" className="rounded-2xl shadow-2xl w-full object-cover" />
                         </CarouselItem>
                       </CarouselContent>
                     </Carousel>
@@ -744,7 +744,7 @@ const Index_Website: React.FC = () => {
           </div>
           
           <div className="text-center mt-12">
-            <p className="text-gray-500 mb-6">and 50,000+ more companies trust ROJGAR SETU</p>
+            <p className="text-gray-500 mb-6">and 50,000+ more companies trust CAMPUS CONNECT</p>
             <Button onClick={handleSignIn} variant="outline" className="hover:shadow-lg transition-all duration-200">
               Join Our Network
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -770,7 +770,7 @@ const Index_Website: React.FC = () => {
               {
                 name: "Priya Sharma",
                 role: "Software Engineer at Microsoft",
-                story: "ROJGAR SETU's AI-powered matching connected me with my dream job at Microsoft. The journey was seamless and the support was incredible!",
+                story: "CAMPUS CONNECT's AI-powered matching connected me with my dream job at Microsoft. The journey was seamless and the support was incredible!",
                 rating: 5,
                 image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
               },
@@ -784,7 +784,7 @@ const Index_Website: React.FC = () => {
               {
                 name: "Anita Patel",
                 role: "Product Manager at Amazon",
-                story: "From college to corporate - ROJGAR SETU made the transition smooth. The mentorship program was a game-changer for my career.",
+                story: "From college to corporate - CAMPUS CONNECT made the transition smooth. The mentorship program was a game-changer for my career.",
                 rating: 5,
                 image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
               }
@@ -833,7 +833,7 @@ const Index_Website: React.FC = () => {
             Ready to Transform Your Career?
           </h2>
           <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Join millions of students and professionals building successful careers with ROJGAR SETU
+            Join millions of students and professionals building successful careers with CAMPUS CONNECT
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
@@ -880,9 +880,9 @@ const Index_Website: React.FC = () => {
             <div>
               <div className="flex items-center space-x-2 mb-6">
                 <div>
-                  <img src="/images/favicon.png" alt="Rojgar Setu Logo" className="w-12 h-12 rounded-full border-2 border-blue-200 shadow-md bg-white p-1 mr-2" />
+                  <img src="/images/flower_logo.PNG" alt="Campus Connect Logo" className="w-12 h-12 rounded-full border-2 border-blue-200 shadow-md bg-white p-1 mr-2" />
                 </div>
-                <span className="text-xl font-bold">ROJGAR SETU</span>
+                <span className="text-xl font-bold">CAMPUS CONNECT</span>
               </div>
               <p className="text-gray-400 text-sm mb-6 leading-relaxed">
                 India's leading career platform connecting students with unlimited opportunities and helping them build successful careers.
@@ -927,7 +927,7 @@ const Index_Website: React.FC = () => {
           </div>
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm">
-              © 2025 ROJGAR SETU. All rights reserved.
+              © 2025 CAMPUS CONNECT. All rights reserved.
             </p>
             <p className="text-gray-400 text-sm mt-4 md:mt-0 flex items-center">
               Made with <Heart className="w-4 h-4 mx-1 text-red-500" /> for students across India

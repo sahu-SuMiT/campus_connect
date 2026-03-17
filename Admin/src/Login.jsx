@@ -85,13 +85,25 @@ const Login = () => {
         textAlign: 'center',
         marginBottom: '3rem'
       }}>
+        <img
+          src="/flower_logo.PNG"
+          alt="Campus Connect Logo"
+          style={{
+            width: '72px',
+            height: '72px',
+            borderRadius: '9999px',
+            objectFit: 'cover',
+            margin: '0 auto 1rem auto',
+            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.15)'
+          }}
+        />
         <h1 style={{
           fontSize: '3rem',
           fontWeight: 'bold',
           color: '#1F2937',
           marginBottom: '1rem'
         }}>
-          ROJGAR SETU
+          CAMPUS CONNECT
         </h1>
         <p style={{
           fontSize: '1.1rem',

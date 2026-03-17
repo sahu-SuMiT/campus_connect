@@ -76,6 +76,11 @@ const SignIn = () => {
       <div className="w-full max-w-md">
         <Card>
           <CardHeader className="text-center">
+            <img
+              src="/flower_logo.PNG"
+              alt="Campus Connect Logo"
+              className="w-16 h-16 rounded-full object-cover mx-auto mb-3 shadow-md"
+            />
             <CardTitle className="text-2xl font-bold">Admin Sign In</CardTitle>
             <CardDescription>Access your admin dashboard</CardDescription>
           </CardHeader>
