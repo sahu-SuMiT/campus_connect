@@ -79,6 +79,8 @@ const allowedOrigins = [
   'https://company.rojgarsetu.org',
   'https://payomatixpaymentgateway.onrender.com',
   'https://campusadmin.onrender.com', // Add Render backend itself if needed
+  'https://campusconnect-admin.vercel.app/',
+  'https://campusconnect-mocha-nine.vercel.app/'
 ];
 
 if (process.env.REACT_URL) allowedOrigins.push(process.env.REACT_URL);
