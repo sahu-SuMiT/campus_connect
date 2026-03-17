@@ -8,7 +8,7 @@ const companySchema = new mongoose.Schema({
   },
   type: {
     type: String,
-    enum: ['','MNC', 'Startup', 'SME', 'Government', 'NGO', 'Other'],
+    enum: ['', 'MNC', 'Startup', 'SME', 'Government', 'NGO', 'Other'],
 
   },
   industry: {
@@ -76,13 +76,13 @@ const companySchema = new mongoose.Schema({
   salesId: {
     type: String,
     required: false,
-    unique: true
+    unique: false
   },
   verificationToken: String,
   verificationTokenExpires: Date,
   passwordResetToken: String,
   passwordResetExpires: Date,
-  referralCode: { type: String, unique: true },
+  referralCode: { type: String, unique: true, sparse: true },
 }, {
   timestamps: true
 });

@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaUserGraduate, FaBuilding, FaUniversity, FaChartLine } from 'react-icons/fa';
+import { FaBuilding, FaChartLine, FaInfoCircle } from 'react-icons/fa';
 
 const Login = () => {
   const navigate = useNavigate();
+  const [showCredentials, setShowCredentials] = useState(false);
 
   const loginOptions = [
     {
@@ -30,8 +31,56 @@ const Login = () => {
       alignItems: 'center',
       justifyContent: 'center',
       background: '#F3F4F6',
-      padding: '2rem'
+      padding: '2rem',
+      position: 'relative'
     }}>
+      <button
+        type="button"
+        onClick={() => setShowCredentials(prev => !prev)}
+        title="Show demo credentials"
+        style={{
+          position: 'fixed',
+          top: '20px',
+          right: '24px',
+          border: 'none',
+          background: 'transparent',
+          color: '#4B5563',
+          cursor: 'pointer',
+          zIndex: 20,
+          padding: 0,
+          lineHeight: 0
+        }}
+      >
+        <FaInfoCircle size={20} />
+      </button>
+
+      {showCredentials && (
+        <div style={{
+          position: 'fixed',
+          top: '52px',
+          right: '24px',
+          width: '280px',
+          background: '#FFFFFF',
+          border: '1px solid #E5E7EB',
+          borderRadius: '10px',
+          padding: '12px 14px',
+          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.14)',
+          zIndex: 20
+        }}>
+          <div style={{ fontWeight: 700, color: '#111827', marginBottom: '8px', fontSize: '0.95rem' }}>
+            Demo Credentials
+          </div>
+          <div style={{ fontSize: '0.88rem', color: '#374151', marginBottom: '8px' }}>
+            <strong>Admin:</strong> raj@email.com<br />
+            <strong>Password:</strong> raj123
+          </div>
+          <div style={{ fontSize: '0.88rem', color: '#374151' }}>
+            <strong>Sales:</strong> sales@email.com<br />
+            <strong>Password:</strong> sales123
+          </div>
+        </div>
+      )}
+
       <div style={{
         textAlign: 'center',
         marginBottom: '3rem'

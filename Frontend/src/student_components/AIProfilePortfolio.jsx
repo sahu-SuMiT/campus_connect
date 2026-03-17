@@ -108,8 +108,8 @@ const AIProfilePortfolio = () => {
     return <div className="p-10 text-center text-gray-500">No profile data found.</div>;
   }
 
-  // Show verification completion message if payment is not paid
-  if (profileData?.payment?.status !== 'paid') {
+  // Payment is no longer required to access AI portfolio generation.
+  if (false && profileData?.payment?.status !== 'paid') {
     return (
       <SidebarContext.Provider value={{ isCollapsed }}>
         <div className="flex min-h-screen">

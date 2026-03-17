@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 console.log('MONGODB_URI:', process.env.MONGODB_URI);
 const mongoose = require('mongoose');
 const Student = require('../models/Student');
@@ -8,10 +8,10 @@ const College = require('../models/College');
 mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true
-}).then(()=>{
-    console.log('Connected to MongoDB')
-}).catch((err)=>{
-    console.log(err)
+}).then(() => {
+  console.log('Connected to MongoDB')
+}).catch((err) => {
+  console.log(err)
 })
 
 // Helper functions
@@ -114,6 +114,17 @@ async function insertStudents() {
   try {
     await Student.deleteMany({});
     console.log('Cleared existing students');
+
+    // Drop all non-_id indexes to clear stale unique constraints
+    try {
+      await mongoose.connection.collection('students').dropIndexes();
+      console.log('Dropped all indexes (will be recreated by Mongoose)');
+    } catch (e) {
+      console.log('Index drop note:', e.message);
+    }
+
+    // Ensure indexes from current schema are created
+    await Student.ensureIndexes();
 
     const colleges = await College.find({});
     let allStudents = [];

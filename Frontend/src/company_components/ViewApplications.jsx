@@ -4,6 +4,7 @@ import Sidebar from '../Sidebar';
 import { FaChevronRight, FaTicketAlt, FaChartLine, FaCheck, FaTimes, FaCalendarAlt, FaUsers, FaUser, FaStar, FaUserGraduate } from 'react-icons/fa';
 import axios from 'axios';
 axios.defaults.withCredentials = true;
+import { createPortal } from 'react-dom';
 import SearchBar from '../SearchBar';
 import calculateCampusScore from '../utils/calculateCampusScore';
 import CompanySettingsModal from './CompanySettingsModal';
@@ -1266,10 +1267,10 @@ const ViewApplications = () => {
         )}
 
         {/* Schedule Interview Modal */}
-        {showScheduleModal && selectedStudent && (
+        {showScheduleModal && selectedStudent && createPortal((
           <div style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000
+            background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 11000
           }}>
             <div style={{
               background: '#fff',
@@ -1279,7 +1280,7 @@ const ViewApplications = () => {
               minHeight: 350,
               boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
               position: 'relative',
-              zIndex: 2000,
+              zIndex: 11001,
               transition: 'none'
             }}>
               <h3 style={{ marginBottom: 24 }}>Schedule Interview for {selectedStudent.name}</h3>
@@ -1546,7 +1547,7 @@ const ViewApplications = () => {
                 padding: 24,
                 width: 400,
                 minHeight: 350,
-                zIndex: 2001,
+                zIndex: 11002,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
@@ -1629,7 +1630,7 @@ const ViewApplications = () => {
             </div>
           )}
         </div>
-        )}
+        ), document.body)}
 
         {showInterviewModal && (
           <div style={{
@@ -1738,7 +1739,7 @@ const ViewApplications = () => {
         )}
 
         {/* Accept Modal */}
-        {showAcceptModal && selectedStudentForAction && (
+        {showAcceptModal && selectedStudentForAction && createPortal((
           <div style={{
             position: 'fixed',
             top: 0,
@@ -1749,13 +1750,15 @@ const ViewApplications = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000
+            zIndex: 12000
           }}>
             <div style={{
               background: '#fff',
               padding: '24px',
               borderRadius: '12px',
-              width: '500px'
+              width: '500px',
+              maxWidth: 'calc(100vw - 24px)',
+              zIndex: 12001
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                 <h3 style={{ margin: 0 }}>Accept Student</h3>
@@ -1833,10 +1836,10 @@ const ViewApplications = () => {
               </div>
             </div>
           </div>
-        )}
+        ), document.body)}
 
         {/* Reject Modal */}
-        {showRejectModal && selectedStudentForAction && (
+        {showRejectModal && selectedStudentForAction && createPortal((
           <div style={{
             position: 'fixed',
             top: 0,
@@ -1847,13 +1850,15 @@ const ViewApplications = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000
+            zIndex: 12000
           }}>
             <div style={{
               background: '#fff',
               padding: '24px',
               borderRadius: '12px',
-              width: '500px'
+              width: '500px',
+              maxWidth: 'calc(100vw - 24px)',
+              zIndex: 12001
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                 <h3 style={{ margin: 0 }}>Reject Student</h3>
@@ -1931,7 +1936,7 @@ const ViewApplications = () => {
               </div>
             </div>
           </div>
-        )}
+        ), document.body)}
 
       </div>
 

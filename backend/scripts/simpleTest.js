@@ -1,11 +1,12 @@
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const Notification = require('../models/Notification');
-require('dotenv').config();
 
-mongoose.connect(process.env.MONGODB_URI);
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/campus_connect';
 
 const simpleTest = async () => {
   try {
+    await mongoose.connect(MONGO_URI);
     console.log('Testing notifications...');
     
     // Test 1: Count all notifications
@@ -40,8 +41,9 @@ const simpleTest = async () => {
     
   } catch (error) {
     console.error('Error:', error);
+    process.exitCode = 1;
   } finally {
-    mongoose.connection.close();
+    await mongoose.disconnect();
   }
 };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaBuilding, FaArrowLeft } from 'react-icons/fa';
+import { FaBuilding, FaArrowLeft, FaInfoCircle } from 'react-icons/fa';
 import axios from 'axios';
 axios.defaults.withCredentials = true;
 
@@ -26,6 +26,7 @@ const CompanyLogin = () => {
   const [resendTime, setResendTime] = useState(60);
   const [otpInputs, setOtpInputs] = useState(Array(6).fill(''));
   const [otpStatus, setOtpStatus] = useState('idle');
+  const [showDemoCredentials, setShowDemoCredentials] = useState(false);
   const otpInputRefs = useRef([]);
 
   useEffect(() => {
@@ -491,6 +492,30 @@ const CompanyLogin = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 via-emerald-50 to-teal-100 py-12 px-4 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        onClick={() => setShowDemoCredentials(prev => !prev)}
+        title="Show demo credentials"
+        className="fixed top-6 right-6 text-green-600 hover:text-green-500 bg-white/80 hover:bg-white/90 rounded-full shadow-sm p-2 transition-all duration-300 backdrop-blur-sm"
+        style={{ zIndex: 1000 }}
+      >
+        <FaInfoCircle className="h-4 w-4" />
+      </button>
+
+      {showDemoCredentials && (
+        <div
+          className="fixed top-16 right-6 bg-white border border-gray-200 rounded-lg shadow-lg p-2.5"
+          style={{ zIndex: 1000, width: '260px' }}
+        >
+          <div className="text-sm font-semibold text-gray-900 mb-1">Demo Credentials</div>
+          <div className="text-xs text-gray-700 leading-5">
+            <div><strong>Company</strong></div>
+            <div>Email: careers@airtel.com</div>
+            <div>Password: airtel123</div>
+          </div>
+        </div>
+      )}
+
       {/* Back Button */}
       <button
         onClick={() => navigate('/login_panel')}

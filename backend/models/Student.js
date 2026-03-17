@@ -33,7 +33,7 @@ const studentSchema = new mongoose.Schema({
   resume: String,
 
   // Contact
-  phone: { type: String, required: false, unique: true },
+  phone: { type: String, required: false, unique: true, sparse: true },
   location: String,
 
   // Personal info
@@ -106,7 +106,8 @@ const studentSchema = new mongoose.Schema({
   salesId: {
     type: String,
     required: false,
-    unique: true
+    unique: true,
+    sparse: true
   },
   profileImage: {
     type: String,
@@ -122,7 +123,7 @@ const studentSchema = new mongoose.Schema({
   // Password reset fields
   passwordResetToken: { type: String },
   passwordResetExpires: { type: Date },
-  referralCode: { type: String, unique: true },
+  referralCode: { type: String, unique: true, sparse: true },
 
   // KYC fields
   kycStatus: { 

@@ -1,3 +1,4 @@
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const Job = require('../models/Job');
 const Internship = require('../models/Internship');
@@ -5,17 +6,9 @@ const Student = require('../models/Student');
 const Company = require('../models/Company');
 const Interview = require('../models/Interview');
 const Employee = require('../models/Employee');
+require('../models/Review');
 
-// Connect to MongoDB
-const MONGO_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/campus_connect';
-mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => {
-  console.log('Connected to MongoDB');
-}).catch((err) => {
-  console.log(err);
-});
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/campus_connect';
 
 // Helper function to get a random date between two dates
 const getRandomDate = (start, end) => {
@@ -47,6 +40,9 @@ const getRandomComments = () => {
 // Function to seed data for Kishori
 const seedKishoriData = async () => {
   try {
+    await mongoose.connect(MONGO_URI);
+    console.log('Connected to MongoDB');
+
     // Find the specific student
     const student = await Student.findOne({ email: 'kishorirai02@gmail.com' });
     if (!student) {
@@ -284,12 +280,11 @@ const seedKishoriData = async () => {
     console.log('-----------------------------------');
     console.log('✓ Data seeded successfully for Kishori!');
 
-    process.exit(0);
   } catch (error) {
     console.error('Error seeding data for Kishori:', error);
-    process.exit(1);
+    process.exitCode = 1;
   } finally {
-    mongoose.disconnect();
+    await mongoose.disconnect();
   }
 };
 

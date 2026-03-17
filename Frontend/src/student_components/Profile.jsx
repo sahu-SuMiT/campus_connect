@@ -138,13 +138,8 @@ const Profile = () => {
     if (location.search) {
       const params = new URLSearchParams(location.search);
 
-      // Check payment status and set KYC step
-      if (profileData?.payment?.status === 'paid') {
-        setKycStep(2); // Go directly to KYC initiation step if payment is paid
-        console.log('Payment already paid, opening KYC dialog at step 2');
-      } else {
-        setKycStep(0); // Start from intro step if payment is not paid
-      }
+      // Open directly at KYC initiation step.
+      setKycStep(2);
 
       // Remove query parameters from URL (hide from user)
       window.history.replaceState({}, document.title, window.location.pathname);
@@ -174,12 +169,7 @@ const Profile = () => {
             
             // Use setTimeout without blocking the main function
 
-              if (profileInfo.payment?.status === 'paid') {
-                setKycStep(2); // Set to KYC initiation step if payment is already paid
-                console.log('Payment already paid, setting KYC step to 2');
-              } else {
-                console.log(profileInfo.payment?.status);
-              }
+              setKycStep(2);
               window.history.replaceState({}, document.title, location.pathname);
 
           } catch (err) {
@@ -222,13 +212,10 @@ const Profile = () => {
     fetchKycStatus();
   }, [token]);
 
-  // Separate useEffect to handle payment status check after profileData is loaded
+  // Keep KYC flow on initiation step after profile data loads.
   useEffect(() => {
-    if (profileData && profileData.payment?.status === 'paid') {
-      setKycStep(2); // Set to KYC initiation step if payment is already paid
-      console.log('Payment already paid, setting KYC step to 2');
-    } else if (profileData) {
-      console.log('Payment status:', profileData.payment?.status);
+    if (profileData) {
+      setKycStep(2);
     }
     }, [profileData, kycStep]);
 
@@ -264,16 +251,14 @@ const Profile = () => {
     fetchProfileData();
   }, [token]);
 
-  // Set default KYC identifier value when profile data is loaded and check payment status
+  // Set default KYC identifier value when profile data is loaded.
   useEffect(() => {
     if (profileData?.phone) {
       setKycIdentifierValue(profileData.phone);
     }
-    
-    // Check payment status and update KYC step accordingly
-    if (profileData?.payment?.status === 'paid') {
-      setKycStep(2); // Set to KYC initiation step if payment is paid
-      console.log('Payment status changed to paid, setting KYC step to 2');
+
+    if (profileData) {
+      setKycStep(2);
     }
   }, [profileData,token]);
 
@@ -407,13 +392,7 @@ const Profile = () => {
         return;
       }
       
-      // Check payment status and set KYC step accordingly
-      if (profileData?.payment?.status === 'paid') {
-        setKycStep(2); // Go directly to KYC initiation step if payment is paid
-        console.log('Payment already paid, setting KYC step to 2');
-      } else {
-        setKycStep(0); // Start from intro step if payment is not paid
-      }
+      setKycStep(2);
       
       setIsKycDialogOpen(true);
     } catch (error) {
@@ -426,8 +405,6 @@ const Profile = () => {
     if (kycStep === 2) {
       // Set default value for identifier when moving to step 2
       setKycIdentifierValue(kycIdentifierType === 'phone' ? (profileData.phone || '') : (profileData.email || ''));
-    } else if(kycStep === 0 && profileData.payment?.status === 'paid'){
-      setKycStep(2);
     }
     setKycStep((prev) => prev + 1);
   };
@@ -439,12 +416,7 @@ const Profile = () => {
   const 
   handleKycClose = () => {
     setIsKycDialogOpen(false);
-    // Reset to appropriate step based on payment status
-    if (profileData?.payment?.status === 'paid') {
-      setKycStep(2); // Keep at KYC initiation step if payment is paid
-    } else {
-      setKycStep(0); // Reset to intro step if payment is not paid
-    }
+    setKycStep(2);
     setPaymentProcessing(false);
   };
 
@@ -660,7 +632,6 @@ const Profile = () => {
                      kycStatus === 'verified' ? 'KYC Verified' : 
                      kycStatus === 'pending' ? 'Pending' : 
                      kycStatus === 'pending approval' ? 'Pending Approval' : 
-                     profileData?.payment?.status === 'paid' ? 'Continue KYC' : 
                      'Complete Your Verification'}
                   </button>
                 )}
@@ -1162,7 +1133,7 @@ const Profile = () => {
                   </>
                 )}
 
-                { profileData?.payment?.status === 'paid' && kycStep === 2 && (
+                { kycStep === 2 && (
                   <>
                     <div className="mb-6">
                       <div className="flex items-center space-x-2 mb-3">
@@ -1174,16 +1145,11 @@ const Profile = () => {
                           <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
-                          <span className="font-semibold text-green-800">
-                            {profileData?.payment?.status === 'paid' ? 'Payment Already Completed!' : 'Payment Successful!'}
-                          </span>
+                          <span className="font-semibold text-green-800">Proceed With KYC</span>
                         </div>
                       </div>
                                               <p className="text-gray-700 leading-relaxed">
-                          {profileData?.payment?.status === 'paid' 
-                            ? 'Your payment has already been completed. Please select an identifier and provide its value to initiate your DigiLocker KYC verification.'
-                            : 'Please select an identifier and provide its value to initiate your DigiLocker KYC verification.'
-                          }
+                          Please select an identifier and provide its value to initiate your DigiLocker KYC verification.
                         </p>
                     </div>
                     <div className="space-y-4">

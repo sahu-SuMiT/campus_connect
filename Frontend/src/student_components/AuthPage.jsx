@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaInfoCircle } from "react-icons/fa";
 const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export const AuthPage = ({ onAuthSuccess }) => {
@@ -19,6 +19,7 @@ export const AuthPage = ({ onAuthSuccess }) => {
   const [message, setMessage] = useState({ type: "", text: "" });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
+  const [showDemoCredentials, setShowDemoCredentials] = useState(false);
   const otpInputRefs = useRef([]);
 
   const switchView = (view) => {
@@ -159,6 +160,30 @@ export const AuthPage = ({ onAuthSuccess }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 via-blue-100 to-yellow-100 py-12 px-4 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        onClick={() => setShowDemoCredentials(prev => !prev)}
+        title="Show demo credentials"
+        className="fixed top-6 right-6 text-blue-600 hover:text-blue-500 bg-white/80 hover:bg-white/90 rounded-full shadow-sm p-2 transition-all duration-300 backdrop-blur-sm"
+        style={{ zIndex: 1000 }}
+      >
+        <FaInfoCircle className="h-4 w-4" />
+      </button>
+
+      {showDemoCredentials && (
+        <div
+          className="fixed top-16 right-6 bg-white border border-gray-200 rounded-lg shadow-lg p-2.5"
+          style={{ zIndex: 1000, width: '260px' }}
+        >
+          <div className="text-sm font-semibold text-gray-900 mb-1">Demo Credentials</div>
+          <div className="text-xs text-gray-700 leading-5">
+            <div><strong>Student</strong></div>
+            <div>Email: kishorirai02@gmail.com</div>
+            <div>Password: password123</div>
+          </div>
+        </div>
+      )}
+
       {/* Back Button */}
       <button
         onClick={() => navigate('/login_panel')}

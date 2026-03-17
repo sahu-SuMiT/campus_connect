@@ -397,7 +397,7 @@ const ScheduledInterviews = () => {
   // Close feedback form when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (showFeedbackForm && !event.target.closest('.feedback-popup')) {
+      if (showFeedbackForm && !event.target.closest('.feedback-popup-content')) {
         setShowFeedbackForm(false);
       }
     };
@@ -1259,13 +1259,23 @@ ${company?.name || 'The Hiring Team'}`);
             <div 
               className="feedback-popup"
               style={{
-                position: 'absolute',
+                position: 'fixed',
                 top: `${feedbackFormPosition.top}px`,
                 left: `${feedbackFormPosition.left}px`,
-                zIndex: 1000
+                width: 'min(380px, calc(100vw - 24px))',
+                zIndex: 12000
               }}
             >
-              <div className="feedback-popup-content">
+              <div
+                className="feedback-popup-content"
+                style={{
+                  background: '#ffffff',
+                  borderRadius: '12px',
+                  border: '1px solid #e5e7eb',
+                  boxShadow: '0 18px 40px rgba(15, 23, 42, 0.22)',
+                  overflow: 'hidden'
+                }}
+              >
                 <div className="feedback-popup-header">
                   <h3>Feedback for {selectedAction === 'accept' ? 'Accepting' : 
                                   selectedAction === 'reject' ? 'Rejecting' : 

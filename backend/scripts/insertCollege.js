@@ -1,12 +1,8 @@
-require('dotenv').config({path:'../.env'})
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const College = require('../models/College');
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-});
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/campus_connect';
 
 const colleges = [
   {
@@ -15,6 +11,8 @@ const colleges = [
     location: 'Chennai, Tamil Nadu',
     website: 'https://www.unom.ac.in',
     contactEmail: 'placement@unom.ac.in',
+    salesId: 'SALES-COL-001',
+    referralCode: 'UNOM2026',
     password:"unom123",
     contactPhone: '+91 4425380000',
     placementOfficer: {
@@ -77,6 +75,8 @@ const colleges = [
     location: 'Cambridge, Massachusetts, USA',
     website: 'https://www.mit.edu',
     contactEmail: 'career-services@mit.edu',
+    salesId: 'SALES-COL-002',
+    referralCode: 'MIT2026',
     password:"mit123",
     contactPhone: '+1 6172531000',
     placementOfficer: {
@@ -142,6 +142,9 @@ const colleges = [
 // Function to insert colleges
 async function insertColleges() {
   try {
+    await mongoose.connect(MONGO_URI);
+    console.log('Connected to MongoDB');
+
     // Clear existing colleges
     await College.deleteMany({});
     console.log('Cleared existing colleges');
@@ -155,9 +158,10 @@ async function insertColleges() {
 
   } catch (error) {
     console.error('Error inserting colleges:', error);
+    process.exitCode = 1;
   } finally {
     // Close the database connection
-    mongoose.connection.close();
+    await mongoose.disconnect();
     console.log('Database connection closed');
   }
 }

@@ -1,12 +1,13 @@
 const nodemailer = require('nodemailer');
+
 module.exports.emailTransport = nodemailer.createTransport({
-  host: 'smtp.zoho.in',
+  host: 'smtp.gmail.com',
   port: 465,
   secure: true,
   auth: {
-    user: 'noreply@rojgarsetu.org',
-    pass: 'l%llxEs5'
+    user: process.env.EMAIL_SENDER,
+    pass: process.env.EMAIL_PASS
   }
 });
 
-module.exports.emailSender = 'noreply@rojgarsetu.org';
+module.exports.emailSender = process.env.EMAIL_SENDER;

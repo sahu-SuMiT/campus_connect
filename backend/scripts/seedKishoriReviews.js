@@ -1,3 +1,4 @@
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const Review = require('../models/Review');
 const Student = require('../models/Student');
@@ -5,14 +6,13 @@ const Company = require('../models/Company');
 const Employee = require('../models/Employee');
 const College = require('../models/College');
 
-// Connect to MongoDB
-mongoose.connect('mongodb://localhost:27017/campus_connect', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/campus_connect';
 
 const seedReviews = async () => {
   try {
+    await mongoose.connect(MONGO_URI);
+    console.log('Connected to MongoDB');
+
     // Find the student by email
     const student = await Student.findOne({ email: 'kishorirai02@gmail.com' });
     
@@ -144,8 +144,9 @@ const seedReviews = async () => {
 
   } catch (error) {
     console.error('Error seeding reviews:', error);
+    process.exitCode = 1;
   } finally {
-    mongoose.connection.close();
+    await mongoose.disconnect();
   }
 };
 

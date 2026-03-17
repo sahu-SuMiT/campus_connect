@@ -4,6 +4,7 @@ import { FaUserGraduate, FaBuilding, FaUniversity, FaChartLine, FaArrowLeft } fr
 
 const Login = () => {
   const navigate = useNavigate();
+  const adminPortalUrl = import.meta.env.VITE_ADMIN_URL || 'http://localhost:8080';
 
   const loginOptions = [
     {
@@ -53,6 +54,15 @@ const Login = () => {
       >
         <FaArrowLeft className="mr-2 h-4 w-4" />
         Back
+      </button>
+
+      <button
+        onClick={() => {
+          window.location.href = adminPortalUrl;
+        }}
+        className="absolute top-6 right-6 inline-flex items-center px-3 py-2 text-sm font-medium text-indigo-700 hover:text-indigo-900 bg-white/80 hover:bg-white/90 rounded-lg shadow-sm transition-all duration-300 backdrop-blur-sm"
+      >
+        Admin Login
       </button>
 
       <div className="max-w-6xl w-full space-y-12">

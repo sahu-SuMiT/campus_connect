@@ -1,4 +1,4 @@
-require('dotenv').config({path:'../.env'})
+require('dotenv').config({ path: '../.env' })
 const mongoose = require('mongoose');
 const Company = require('../models/Company');
 
@@ -16,7 +16,7 @@ const companies = [
     website: 'https://techorisolutions.com',
     location: 'Bangalore, Karnataka',
     contactEmail: 'careers@techorisolutions.com',
-    password:"techori123",
+    password: "techori123",
     contactPhone: '+91 9876543210',
     hrContact: {
       name: 'Sarah Johnson',
@@ -24,11 +24,12 @@ const companies = [
       phone: '+91 9876543211',
       designation: 'HR Manager'
     },
+    referralCode: "TECHO123",
     companySize: '51-200',
     foundedYear: 2020,
     description: 'Techori is a cutting-edge technology company specializing in AI and machine learning solutions. We focus on developing innovative software products and providing digital transformation services to businesses worldwide.',
     verificationStatus: 'verified',
-    
+
   },
   {
     name: 'Airtel',
@@ -37,7 +38,7 @@ const companies = [
     website: 'https://www.airtel.in',
     location: 'New Delhi, India',
     contactEmail: 'careers@airtel.com',
-    password:"airtel123",
+    password: "airtel123",
     contactPhone: '+91 9876543220',
     hrContact: {
       name: 'Rajesh Kumar',
@@ -45,11 +46,12 @@ const companies = [
       phone: '+91 9876543221',
       designation: 'Senior HR Manager'
     },
+    referralCode: "AIRTEL123",
     companySize: '1000+',
     foundedYear: 1995,
     description: 'Bharti Airtel Limited is a leading global telecommunications company with operations in 18 countries across South Asia and Africa. The company ranks amongst the top 3 mobile service providers globally in terms of subscribers.',
     verificationStatus: 'verified',
-    
+
   }
 ];
 
@@ -59,6 +61,17 @@ async function insertCompanies() {
     // Clear existing companies
     await Company.deleteMany({});
     console.log('Cleared existing companies');
+
+    // Drop all non-_id indexes to clear stale unique constraints
+    try {
+      await mongoose.connection.collection('companies').dropIndexes();
+      console.log('Dropped all indexes (will be recreated by Mongoose)');
+    } catch (e) {
+      console.log('Index drop note:', e.message);
+    }
+
+    // Ensure indexes from current schema are created
+    await Company.ensureIndexes();
 
     // Insert new companies
     const insertedCompanies = await Company.insertMany(companies);

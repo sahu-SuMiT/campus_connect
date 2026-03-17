@@ -1,16 +1,15 @@
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const Student = require('../models/Student');
 const Notification = require('../models/Notification');
-require('dotenv').config();
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/campus_connect';
+
+// Mongo connection is established inside the async flow before queries run.
 
 const createTestNotifications = async () => {
   try {
+    await mongoose.connect(MONGO_URI);
     console.log('Connecting to database...');
     
     // Find the student by email
@@ -159,8 +158,9 @@ const createTestNotifications = async () => {
 
   } catch (error) {
     console.error('Error creating test notifications:', error);
+    process.exitCode = 1;
   } finally {
-    mongoose.connection.close();
+    await mongoose.disconnect();
     console.log('\nDatabase connection closed.');
   }
 };
