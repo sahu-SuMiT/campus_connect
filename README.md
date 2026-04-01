@@ -1,4 +1,4 @@
-## www.rojgarsetu.org
+## campus_connect
 #### student login : kishorirai02@gmail.com asdfghjkl
 #### college login : career-services@mit.edu mit1234
 #### company login : careers@airtel.com airtel123
