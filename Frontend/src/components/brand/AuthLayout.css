@@ -1,0 +1,75 @@
+.au { display: flex; flex-direction: column; min-height: 100vh; }
+.au main { flex: 1; }
+.au-link, .au-text { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.au-link { padding-block: 10px; }
+.au-text { color: var(--pink); }
+.au-text:disabled { color: #5c6b72; text-decoration: none; }
+.lp .lp-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.au-split { display: grid; grid-template-columns: 1fr 1.25fr; }
+.au-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 56px 32px; background: var(--cyan); }
+.au-note { position: relative; width: min(340px, 100%); padding: 38px 28px 26px; background: #fff; rotate: -1.5deg; box-shadow: 6px 7px 0 rgb(16 34 43 / .3); }
+.au-note::before { content: ""; position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); }
+.au-note h2 { font-size: 28px; }
+.au-note ul { margin-top: 14px; }
+.au-note li { padding-block: 9px; border-top: 1px solid var(--rule); line-height: 1.35; }
+.au-demo { width: min(300px, 100%); padding: 6px 18px; background: #fff3a8; rotate: 1deg; }
+.au-demo summary { padding-block: 8px; font-weight: 600; cursor: pointer; }
+.au-demo p { padding-bottom: 10px; overflow-wrap: anywhere; }
+
+.au-main { display: grid; place-items: center; padding: 56px 24px; }
+.au-form { width: min(440px, 100%); }
+.au-form h1 { font-size: clamp(32px, 4vw, 42px); }
+.au-intro { margin-block: 10px 26px; }
+.au form { display: grid; gap: 18px; }
+.au form .lp-btn { width: 100%; }
+.au-field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.au-input { position: relative; }
+.au-input input, .au-field textarea { width: 100%; min-height: 48px; padding: 10px 14px; background: #fff; border: 2px solid #7d8d94; border-radius: 4px; color: var(--ink); font-size: 17px; }
+.au-field textarea { min-height: 140px; }
+.au-input input:focus, .au-field textarea:focus, .au-otp input:focus { border-color: var(--ink); outline: 3px solid var(--cyan); }
+.au-input input[aria-invalid] { border-color: #b3141f; }
+.au-input:has(button) input { padding-right: 52px; }
+.au-input button { position: absolute; inset: 2px 2px 2px auto; display: grid; width: 46px; place-items: center; }
+.au-error { margin-top: 5px; color: #b3141f; font-size: 15px; }
+.au-message { margin-block: 0 18px; padding: 12px 16px; border-radius: 4px; background: #d9f7f8; font-weight: 500; }
+.au form .au-message { margin: 0; }
+.au-message.is-error { background: #fde4e6; color: #8c0f18; }
+.au-right { justify-self: end; margin-top: -8px; }
+.au-foot { margin-top: 24px; }
+.au-otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 10px; border: 0; }
+.au-otp input { width: 100%; height: 52px; border: 2px solid #7d8d94; border-radius: 4px; text-align: center; font-size: 20px; font-weight: 600; }
+.au-otp-row { display: flex; justify-content: space-between; gap: 12px; }
+.au-pair { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+
+/* Choose-a-login page */
+.au-choose { background: var(--cyan); }
+.au-choose .lp-wrap { padding-block: 64px; }
+.au-choose h1 { font-size: clamp(36px, 5vw, 58px); font-weight: 800; line-height: 1; }
+.au-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-block: 44px 40px; }
+.au-door { position: relative; display: flex; flex-direction: column; padding: 44px 26px 26px; background: #fff; box-shadow: 6px 7px 0 rgb(16 34 43 / .3); transition: translate .15s; }
+.au-door::before { content: ""; position: absolute; top: 14px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); }
+.au-door:nth-child(1) { rotate: -1deg; }
+.au-door:nth-child(3) { rotate: 1deg; }
+.au-door:hover { translate: 0 -4px; }
+.au-door h2 { font-size: 32px; }
+.au-door p { flex: 1; margin-block: 10px 22px; }
+.au-door:hover .lp-btn { background: var(--ink); color: #fff; }
+
+/* Contact page */
+.au-contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; padding-block: 64px; }
+.au-contact h1 { font-size: clamp(36px, 5vw, 54px); font-weight: 800; line-height: 1; }
+.au-contact dl { margin-top: 32px; border-bottom: 1px solid var(--rule); }
+.au-contact dl div { padding-block: 14px; border-top: 1px solid var(--rule); }
+.au-contact dd { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.au-contact form { padding: 32px; border-top: 8px solid var(--cyan); background: #eef4f5; }
+
+@media (max-width: 820px) {
+  .au-split, .au-contact, .au-doors { grid-template-columns: 1fr; }
+  .au-main { order: -1; padding-block: 40px 48px; }
+  .au-side { padding-block: 40px; }
+  .au-contact { gap: 36px; padding-block: 40px; }
+  .au-contact form { padding: 24px 20px; }
+  .au-door:nth-child(n) { rotate: none; }
+}
+@media (prefers-reduced-motion: reduce) { .au-door { transition: none; } .au-door:hover { translate: none; } }

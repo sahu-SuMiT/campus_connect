@@ -100,9 +100,9 @@ const Sidebar = ({
       >
         {/* Top Section - Header */}
         <div className="flex-shrink-0">
-          <div className={`pt-6 pb-4 border-b border-blue-500 flex items-center justify-between ${isCollapsed ? 'px-2' : 'px-8'}`}>
+          <div className={`pt-6 pb-4 border-b border-blue-500 flex items-center justify-between ${isCollapsed ? 'px-2' : 'pl-8 pr-3'}`}>
             <div className={`font-bold text-lg tracking-wide whitespace-nowrap overflow-hidden text-ellipsis leading-tight max-w-38 transition-all duration-300 ${isCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-full'}`.trim()}>
-              {!isCollapsed && 'Rojgaar Setu'}
+              {!isCollapsed && 'Campus Connect'}
             </div>
             <div className="flex items-center gap-1">
               <button

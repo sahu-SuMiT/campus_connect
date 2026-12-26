@@ -50,7 +50,7 @@ const SalesLogin = () => {
             </div>
               <LoginForm
                 type="Sales"
-                apiEndpoint="https://campusadmin.onrender.com/api/v1/user/login"
+                apiEndpoint={`${import.meta.env.VITE_API_URL}/api/v1/user/login`}
                 redirectPath="/support"
               />
           </div>

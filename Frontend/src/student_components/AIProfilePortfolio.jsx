@@ -120,7 +120,7 @@ const AIProfilePortfolio = () => {
               <button onClick={() => setSidebarOpen(true)}>
                 <Menu size={24} />
               </button>
-              <span className="ml-4 font-bold">Rojgar Setu</span>
+              <span className="ml-4 font-bold">Campus Connect</span>
             </div>
             
             {/* Ultra Enhanced Verification Required Message */}
@@ -294,7 +294,7 @@ const AIProfilePortfolio = () => {
             </button>
             <div className="ml-4 flex items-center">
               <Briefcase className="h-5 w-5 text-indigo-600 mr-2" />
-              <span className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">Rojgar Setu</span>
+              <span className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">Campus Connect</span>
             </div>
           </div>
           <div className="w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 p-6 relative overflow-hidden">

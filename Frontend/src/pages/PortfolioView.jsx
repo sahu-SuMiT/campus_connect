@@ -25,7 +25,7 @@ const fetchPortfolioData = async () => {
 // Helper to get the real student profile image URL
 function getStudentProfileImageUrl(studentId) {
   return studentId
-    ? `http://localhost:5000/api/studentsProfile/${studentId}/profile-pic`
+    ? `${apiUrl}/api/studentsProfile/${studentId}/profile-pic`
     : DEFAULT_AVATAR;
 }
 
@@ -41,7 +41,7 @@ const PortfolioView = () => {
 
   // Helper to get the correct image for both web and PDF
   const getProfileImgSrc = () => {
-    return `https://campusadmin.onrender.com/api/student/me/profile-pic?${Date.now()}`;
+    return `${apiUrl}/api/student/me/profile-pic?${Date.now()}`;
   };
 
   useEffect(() => {
@@ -62,7 +62,7 @@ const PortfolioView = () => {
     }
 
     // Fetch career objective from profile API
-    fetch('https://campusadmin.onrender.com/api/student/me', {
+    fetch(`${apiUrl}/api/student/me`, {
       method: 'GET',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' }
@@ -215,7 +215,7 @@ const PortfolioView = () => {
     }
     // Footer with logo and bold colored text
     html += `<div style='margin-top:24px;text-align:center;'>
-      <img src='https://campusadmin.onrender.com/assets/rojgarlogo.png' alt='Rojgar Setu Logo' style='height:28px;opacity:0.85;margin-bottom:4px;'/><br>
+      <img src='${window.location.origin}/images/flower_logo.PNG' alt='Rojgar Setu Logo' style='height:28px;opacity:0.85;margin-bottom:4px;'/><br>
       <span style='font-size:1.05em;font-weight:bold;color:#6C2EB5;'>Powered by Rojgar Setu</span>
     </div>`;
     pdfDiv.innerHTML = html;

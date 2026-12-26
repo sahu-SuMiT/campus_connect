@@ -467,7 +467,7 @@ const FeedbackCenter = () => {
             <button onClick={() => setSidebarOpen(true)}>
               <Menu size={24} />
             </button>
-            <span className="ml-4 font-bold">Rojgar Setu</span>
+            <span className="ml-4 font-bold">Campus Connect</span>
           </div>
           {loading && (
             <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">

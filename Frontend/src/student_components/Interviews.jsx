@@ -180,7 +180,7 @@ const Interviews = () => {
             <button onClick={() => setSidebarOpen(true)}>
               <Menu size={24} />
             </button>
-            <span className="ml-4 font-bold">Rojgar Setu</span>
+            <span className="ml-4 font-bold">Campus Connect</span>
           </div>
           <div className="bg-gray-50 min-h-full flex-1">
             {/* Header */}

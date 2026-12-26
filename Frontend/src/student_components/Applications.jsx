@@ -148,7 +148,7 @@ const Applications = () => {
             <button onClick={() => setSidebarOpen(true)}>
               <Menu size={24} />
             </button>
-            <span className="ml-4 font-bold">Rojgar Setu</span>
+            <span className="ml-4 font-bold">Campus Connect</span>
           </div>
           <div className="p-6 bg-gray-50 min-h-screen flex-1">
             <div className="mb-8">

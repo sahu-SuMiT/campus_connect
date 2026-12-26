@@ -604,7 +604,7 @@ const Profile = () => {
           <button onClick={() => setSidebarOpen(true)}>
             <Menu size={24} />
           </button>
-          <span className="ml-4 font-bold">Rojgar Setu</span>
+          <span className="ml-4 font-bold">Campus Connect</span>
         </div>
           {/* Sticky Top Header */}
           <div className="bg-white border-b border-gray-200 px-8 py-4 sticky top-0 z-40">

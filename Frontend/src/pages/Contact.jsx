@@ -1,100 +1,42 @@
-
 import React from 'react';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { ArrowLeft, Mail, Phone, MapPin } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { Field, PublicPage } from '../components/brand/AuthLayout';
+
+const SUPPORT_EMAIL = 'support@campusconnect.com';
 
 const Contact = () => {
-  const navigate = useNavigate();
+  // There is no contact endpoint, so the form hands the message to the visitor's email app.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const subject = encodeURIComponent(data.get('subject'));
+    const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}`);
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 mb-8">
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Button>
+    <PublicPage link={<Link className="au-link" to="/login_panel">Log in</Link>}>
+      <main className="lp-wrap au-contact">
+        <div>
+          <h1>Contact us</h1>
+          <dl>
+            <div><dt>Email</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+919876543210">+91 9876543210</a></dd></div>
+            <div><dt>Address</dt><dd>Bangalore, Karnataka, India</dd></div>
+          </dl>
         </div>
-
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Contact Us</h1>
-          <p className="text-xl text-gray-600">Get in touch with our team</p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>Send us a message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Name</label>
-                  <input type="text" className="w-full p-3 border rounded-lg" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Email</label>
-                  <input type="email" className="w-full p-3 border rounded-lg" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Subject</label>
-                  <input type="text" className="w-full p-3 border rounded-lg" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Message</label>
-                  <textarea className="w-full p-3 border rounded-lg h-32"></textarea>
-                </div>
-                <Button className="w-full">Send Message</Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="space-y-6">
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <Mail className="w-8 h-8 text-blue-500" />
-                  <div>
-                    <h3 className="font-semibold">Email</h3>
-                    <p className="text-gray-600">support@campusconnect.com</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <Phone className="w-8 h-8 text-green-500" />
-                  <div>
-                    <h3 className="font-semibold">Phone</h3>
-                    <p className="text-gray-600">+91 9876543210</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <MapPin className="w-8 h-8 text-purple-500" />
-                  <div>
-                    <h3 className="font-semibold">Address</h3>
-                    <p className="text-gray-600">Bangalore, Karnataka, India</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+        <form onSubmit={handleSubmit}>
+          <Field label="Name" id="contact-name" name="name" autoComplete="name" required />
+          <Field label="Subject" id="contact-subject" name="subject" required />
+          <div className="au-field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required />
           </div>
-        </div>
-      </div>
-    </div>
+          <button type="submit" className="lp-btn lp-btn-pink">Write in your email app</button>
+          <p>This opens your email app with the message filled in, ready to send.</p>
+        </form>
+      </main>
+    </PublicPage>
   );
 };
 

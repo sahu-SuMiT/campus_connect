@@ -354,7 +354,7 @@ const Dashboard = () => {
             <button onClick={() => setSidebarOpen(true)}>
               <Menu size={24} />
             </button>
-            <span className="ml-4 font-bold">Rojgar Setu</span>
+            <span className="ml-4 font-bold">Campus Connect</span>
           </div>
           {/* Header ---------------------- */}
           <div className="relative overflow-visible">

@@ -1,0 +1,28 @@
+/* Shared look for the public pages. Colours come from the flower logo. */
+.lp {
+  --ink: #10222b;
+  --cyan: #12cdd4;
+  --pink: #c9126f;
+  --rule: #cfd8da;
+  background: #fff;
+  color: var(--ink);
+  font: 400 17px/1.55 "Anek Latin", "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+.lp *, .lp *::before { box-sizing: border-box; min-width: 0; }
+.lp section { scroll-margin-top: 68px; }
+.lp h1, .lp h2, .lp h3 { font-weight: 700; line-height: 1.08; text-wrap: balance; }
+.lp a:focus-visible, .lp button:focus-visible, .lp summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.lp-wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.lp-title { font-size: clamp(30px, 4vw, 44px); }
+
+.lp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color .15s, color .15s; }
+.lp-btn-ink { background: var(--ink); color: #fff; }
+.lp-btn-ink:hover { background: #fff; color: var(--ink); }
+.lp-btn-pink { background: var(--pink); border-color: var(--pink); color: #fff; }
+.lp-btn-pink:hover { background: #a30c59; border-color: #a30c59; }
+.lp-btn-line:hover { background: var(--ink); color: #fff; }
+
+.lp-header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
+.lp-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.lp-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; }

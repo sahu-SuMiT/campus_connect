@@ -199,7 +199,7 @@ const Jobs = () => {
           <button onClick={() => setSidebarOpen(true)}>
             <Menu size={24} />
           </button>
-          <span className="ml-4 font-bold">Rojgar Setu</span>
+          <span className="ml-4 font-bold">Campus Connect</span>
         </div>
         <main className="flex-1 bg-gray-50 min-h-full">
           {/* Header */}
